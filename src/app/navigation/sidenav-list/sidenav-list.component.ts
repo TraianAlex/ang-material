@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnDestroy, OnInit, Output, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, output } from '@angular/core';
 import { Subscription } from 'rxjs';
 
 import { AuthService } from '@services/auth.service';
@@ -16,7 +16,7 @@ import { MatIcon } from '@angular/material/icon';
 export class SidenavListComponent implements OnInit, OnDestroy {
   private authService = inject(AuthService);
 
-  @Output() closeSidenav = new EventEmitter<void>();
+  readonly closeSidenav = output<void>();
   isAuth!: boolean;
   authSubscription!: Subscription;
 

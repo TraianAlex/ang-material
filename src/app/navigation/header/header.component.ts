@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnDestroy, OnInit, Output, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, output } from '@angular/core';
 import { Subscription } from 'rxjs';
 
 import { AuthService } from '@services/auth.service';
@@ -27,7 +27,7 @@ import { MatMenuTrigger, MatMenu, MatMenuItem } from '@angular/material/menu';
 export class HeaderComponent implements OnInit, OnDestroy {
   private authService = inject(AuthService);
 
-  @Output() sidenavToggle = new EventEmitter<void>();
+  readonly sidenavToggle = output<void>();
   isAuth!: boolean;
   authSubscription!: Subscription;
 
