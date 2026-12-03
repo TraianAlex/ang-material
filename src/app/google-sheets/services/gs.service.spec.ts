@@ -4,7 +4,7 @@ import { HttpTestingController, TestRequest, provideHttpClientTesting } from '@a
 import { GsService } from './gs.service';
 import { googleSheetsAPIMockResponseData } from './google-sheets-db.service.mock-data';
 import { environment } from '@env/environment';
-import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 
 describe('GoogleSheetsDbService', () => {
   let service: GsService;
@@ -18,7 +18,7 @@ describe('GoogleSheetsDbService', () => {
             provide: environment.gsApiKey,
             useValue: '1gSc_7WCmt-HuSLX01-Ev58VsiFuhbpYVo8krbPCvvqA',
         },
-        provideHttpClient(withInterceptorsFromDi()),
+        provideHttpClient(withXhr(), withInterceptorsFromDi()),
         provideHttpClientTesting(),
     ]
 });
