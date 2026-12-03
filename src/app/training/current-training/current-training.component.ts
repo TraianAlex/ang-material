@@ -1,4 +1,4 @@
-import { Component, OnInit, EventEmitter, Output, inject } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 
 import { TrainingService } from '@services/training.service';
@@ -17,7 +17,7 @@ export class CurrentTrainingComponent implements OnInit {
   private dialog = inject(MatDialog);
   private trainingService = inject(TrainingService);
 
-  progress = 0;
+  progress = signal(0);
   timer!: any;
 
   ngOnInit(): void {
@@ -32,8 +32,8 @@ export class CurrentTrainingComponent implements OnInit {
   private startOrResumeTimer() {
     const step = (this.trainingService.getRunningExercise().duration / 100) * 1000;
     this.timer = setInterval(() => {
-      this.progress = this.progress + 1;
-      if (this.progress >= 100) {
+      this.progress.update((value) => value + 1);
+      if (this.progress() >= 100) {
         this.trainingService.completeExercise();
         clearInterval(this.timer);
       }
@@ -43,13 +43,13 @@ export class CurrentTrainingComponent implements OnInit {
   private openDialog() {
     const dialogRef = this.dialog.open(StopTrainingDialogComponent, {
       width: '250px',
-      data: { progress: this.progress },
+      data: { progress: this.progress() },
     });
     dialogRef.afterClosed().subscribe((result) => {
       console.log(`User chose ${result}`);
       if (result) {
         // this.trainingExit.emit();
-        this.trainingService.cancelExercise(this.progress);
+        this.trainingService.cancelExercise(this.progress());
       } else {
         this.startOrResumeTimer();
       }

@@ -1,7 +1,7 @@
-import { Component, EventEmitter, OnInit, Output, OnDestroy, inject } from '@angular/core';
+import { Component, OnInit, OnDestroy, inject, signal } from '@angular/core';
 import { NgForm, FormsModule } from '@angular/forms';
 // import { Firestore, collectionData, collection } from '@angular/fire/firestore';
-import { Observable, Subscription } from 'rxjs';
+import { Subscription } from 'rxjs';
 
 import { TrainingService } from '@services/training.service';
 import { UiService } from '@services/ui.service';
@@ -42,15 +42,15 @@ export class NewTrainingComponent implements OnInit, OnDestroy {
   //   { value: 'side-lunges', viewValue: 'Side Lunges' },
   //   { value: 'burpees', viewValue: 'Burpees' },
   // ];
-  exercises: Exercise[] | null = [];
+  exercises = signal<Exercise[] | null>([]);
   // exercises$!: Observable<Exercise[]>;
   exerciseSubscription!: Subscription;
-  isLoading = false;
+  isLoading = signal(false);
   private loadingSubs!: Subscription;
 
   ngOnInit(): void {
     this.loadingSubs = this.uiService.loadingStateChanged.subscribe((isLoading) => {
-      this.isLoading = isLoading;
+      this.isLoading.set(isLoading);
     });
     // this.exercises = this.trainingService.getAvailableExercises();
 
@@ -58,9 +58,9 @@ export class NewTrainingComponent implements OnInit, OnDestroy {
     // this.exercises$ = collectionData(data);
 
     // this.exercises$ = this.firestore.collection<Exercise>('availableExercices').valueChanges();
-    this.exerciseSubscription = this.trainingService.exercisesChanged.subscribe(
-      (exercises) => (this.exercises = exercises),
-    );
+    this.exerciseSubscription = this.trainingService.exercisesChanged.subscribe((exercises) => {
+      this.exercises.set(exercises);
+    });
     this.fetchExercises();
   }
 

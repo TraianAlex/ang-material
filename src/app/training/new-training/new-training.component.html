@@ -2,31 +2,35 @@
   <form (ngSubmit)="onStartTraining(f)" #f="ngForm">
     <mat-card class="card">
       <mat-card-header><mat-card-title>Time to start a workout!</mat-card-title></mat-card-header>
-      <mat-card-content
-        >@if (!isLoading && exercises) {
-        <mat-form-field appearance="fill">
-          <mat-label>Choose exercise</mat-label>
-          <mat-select ngModel name="exercise" required>
-            @for (exercise of exercises; track exercise) {
-              <mat-option [value]="exercise.id">
-                {{ exercise.name }}
-              </mat-option>
-            }
-          </mat-select> </mat-form-field
-          >
-          }@if (isLoading) {
-          <mat-spinner />
-          }</mat-card-content>
-          @if (!isLoading) {
-            <mat-card-actions>
-              @if (exercises) {
-                <button mat-button type="submit" [disabled]="f.invalid">Start</button>
-              }
-              @if (!exercises) {
-                <button mat-button type="button" (click)="fetchExercises()">Fetch Again</button>
-              }
-            </mat-card-actions>
+      <mat-card-content>
+        @if (!isLoading()) {
+          @if (exercises(); as exercises) {
+            <mat-form-field appearance="fill">
+              <mat-label>Choose exercise</mat-label>
+              <mat-select ngModel name="exercise" required>
+                @for (exercise of exercises; track exercise.id) {
+                  <mat-option [value]="exercise.id">
+                    {{ exercise.name }}
+                  </mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
           }
+        }
+        @if (isLoading()) {
+          <mat-spinner />
+        }
+      </mat-card-content>
+      @if (!isLoading()) {
+        <mat-card-actions>
+          @if (exercises()) {
+            <button mat-button type="submit" [disabled]="f.invalid">Start</button>
+          }
+          @if (!exercises()) {
+            <button mat-button type="button" (click)="fetchExercises()">Fetch Again</button>
+          }
+        </mat-card-actions>
+      }
         </mat-card>
       </form>
     </section>

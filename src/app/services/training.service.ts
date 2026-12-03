@@ -1,4 +1,4 @@
-import { inject, Service } from '@angular/core';
+import { EnvironmentInjector, inject, runInInjectionContext, Service } from '@angular/core';
 import { AngularFirestore } from '@angular/fire/compat/firestore';
 import { Subject, Subscription } from 'rxjs';
 import { map } from 'rxjs/operators';
@@ -9,6 +9,7 @@ import { UiService } from './ui.service';
 @Service()
 export class TrainingService {
   private firestore2 = inject(AngularFirestore);
+  private injector = inject(EnvironmentInjector);
   private uiService = inject(UiService);
 
   exerciseChanged = new Subject<Exercise | null>();
@@ -29,8 +30,7 @@ export class TrainingService {
     // return this.availableExercises.slice();
     this.uiService.loadingStateChanged.next(true);
     this.fbSubs.push(
-      this.firestore2
-        .collection<Exercise>('availableExercices')
+      this.collection<Exercise>('availableExercices')
         .snapshotChanges()
         .pipe(
           map((docArray) => {
@@ -95,8 +95,7 @@ export class TrainingService {
   fetchCompletedOrCancelledExercises() {
     //return this.finishedExercises.slice();
     this.fbSubs.push(
-      this.firestore2
-        .collection<Exercise>('finishedExercises')
+      this.collection<Exercise>('finishedExercises')
         .valueChanges()
         .subscribe({
           next: (exercises: Exercise[]) => {
@@ -114,6 +113,10 @@ export class TrainingService {
   }
 
   private addDataToDatabase(exercise: Exercise) {
-    this.firestore2.collection('finishedExercises').add(exercise);
+    this.collection('finishedExercises').add(exercise);
+  }
+
+  private collection<T>(path: string) {
+    return runInInjectionContext(this.injector, () => this.firestore2.collection<T>(path));
   }
 }
