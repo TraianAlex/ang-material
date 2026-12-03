@@ -1,6 +1,5 @@
 import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
 
-
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { BrowserModule, bootstrapApplication } from '@angular/platform-browser';
 import { AppRoutingModule } from './app/app-routing.module';
@@ -10,18 +9,21 @@ import { environment } from './environments/environment';
 import { AuthModule } from './app/auth/auth.module';
 import { AppComponent } from './app/app.component';
 import { importProvidersFrom } from '@angular/core';
-
+import { provideNativeDateAdapter } from '@angular/material/core';
 
 bootstrapApplication(AppComponent, {
-    providers: [
-        importProvidersFrom(BrowserModule, AppRoutingModule, 
-        // provideFirebaseApp(() => initializeApp(environment.firebase)),
-        // provideAuth(() => getAuth()),
-        // provideFirestore(() => getFirestore()),
-        AngularFireModule.initializeApp(environment.firebase), // working only with "skipLibCheck": true tsconfig
-        AuthModule),
-        provideHttpClient(withInterceptorsFromDi()),
-        provideAnimations(),
-    ]
-})
-  .catch(err => console.error(err));
+  providers: [
+    importProvidersFrom(
+      BrowserModule,
+      AppRoutingModule,
+      // provideFirebaseApp(() => initializeApp(environment.firebase)),
+      // provideAuth(() => getAuth()),
+      // provideFirestore(() => getFirestore()),
+      AngularFireModule.initializeApp(environment.firebase), // working only with "skipLibCheck": true tsconfig
+      AuthModule,
+    ),
+    provideHttpClient(withInterceptorsFromDi()),
+    provideAnimations(),
+    provideNativeDateAdapter(),
+  ],
+}).catch((err) => console.error(err));

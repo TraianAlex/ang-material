@@ -1,16 +1,18 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 
-import { CustomerCardComponent } from './customer-card/customer-card.component';
-import { CustomerListComponent } from './customer-list/customer-list.component';
-import { CustomerNewComponent } from './customer-new/customer-new.component';
-
 const routes: Routes = [
-  { path: '', component: CustomerListComponent },
-  { path: 'info', component: CustomerCardComponent },
+  {
+    path: '',
+    loadComponent: () => import('./customer-list/customer-list.component').then((m) => m.CustomerListComponent),
+  },
+  {
+    path: 'info',
+    loadComponent: () => import('./customer-card/customer-card.component').then((m) => m.CustomerCardComponent),
+  },
   {
     path: 'new',
-    component: CustomerNewComponent,
+    loadComponent: () => import('./customer-new/customer-new.component').then((m) => m.CustomerNewComponent),
   },
 ];
 

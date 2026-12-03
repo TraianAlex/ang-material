@@ -1,14 +1,11 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 
-import { OrderListComponent } from './order-list/order-list.component';
-import { OrderNewComponent } from './order-new/order-new.component';
-
 const routes: Routes = [
-  { path: '', component: OrderListComponent },
+  { path: '', loadComponent: () => import('./order-list/order-list.component').then((m) => m.OrderListComponent) },
   {
     path: 'new',
-    component: OrderNewComponent,
+    loadComponent: () => import('./order-new/order-new.component').then((m) => m.OrderNewComponent),
   },
 ];
 

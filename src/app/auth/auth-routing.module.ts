@@ -1,12 +1,9 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 
-import { LoginComponent } from './login/login.component';
-import { SignupComponent } from './signup/signup.component';
-
 const routes: Routes = [
-  { path: 'signup', component: SignupComponent },
-  { path: 'login', component: LoginComponent },
+  { path: 'signup', loadComponent: () => import('./signup/signup.component').then((m) => m.SignupComponent) },
+  { path: 'login', loadComponent: () => import('./login/login.component').then((m) => m.LoginComponent) },
 ];
 
 @NgModule({

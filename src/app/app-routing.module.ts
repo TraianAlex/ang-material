@@ -3,11 +3,9 @@ import { RouterModule, Routes } from '@angular/router';
 
 import { AuthGuard } from './auth/auth.guard';
 
-import { WelcomeComponent } from './welcome/welcome.component';
-
 const routes: Routes = [
   { path: '', redirectTo: 'welcome', pathMatch: 'full' },
-  { path: 'welcome', component: WelcomeComponent },
+  { path: 'welcome', loadComponent: () => import('./welcome/welcome.component').then((m) => m.WelcomeComponent) },
   {
     path: 'training',
     loadChildren: () => import('./training/training.module').then((m) => m.TrainingModule),

@@ -1,11 +1,12 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { FootballStandingsComponent } from './football-standings.component';
 
-const routes: Routes = [{ path: '', component: FootballStandingsComponent }];
+const routes: Routes = [
+  { path: '', loadComponent: () => import('./football-standings.component').then((m) => m.FootballStandingsComponent) },
+];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class FootballStandingsRoutingModule { }
+export class FootballStandingsRoutingModule {}

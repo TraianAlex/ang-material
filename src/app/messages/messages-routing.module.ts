@@ -1,14 +1,14 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 
-import { MessageListComponent } from './message-list/message-list.component';
-import { MessageNewComponent } from './message-new/message-new.component';
-
 const routes: Routes = [
-  { path: '', component: MessageListComponent },
+  {
+    path: '',
+    loadComponent: () => import('./message-list/message-list.component').then((m) => m.MessageListComponent),
+  },
   {
     path: 'new',
-    component: MessageNewComponent,
+    loadComponent: () => import('./message-new/message-new.component').then((m) => m.MessageNewComponent),
   },
 ];
 
