@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnInit, OnDestroy, inject, viewChild } from '@angular/core';
+import { AfterViewInit, Component, effect, inject, viewChild } from '@angular/core';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatSort, MatSortHeader } from '@angular/material/sort';
 import {
@@ -14,9 +14,7 @@ import {
   MatRowDef,
   MatRow,
 } from '@angular/material/table';
-import { Subscription } from 'rxjs';
-
-import { TrainingService } from '@services/training.service';
+import { TrainingService } from '../../services/training.service';
 import { Exercise } from '../exercise.model';
 import { MatFormField } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
@@ -48,21 +46,20 @@ import { DecimalPipe, DatePipe } from '@angular/common';
     DatePipe,
   ],
 })
-export class PastTrainingsComponent implements OnInit, AfterViewInit, OnDestroy {
+export class PastTrainingsComponent implements AfterViewInit {
   private trainingService = inject(TrainingService);
 
   displayedColumns = ['date', 'name', 'duration', 'calories', 'state'];
   dataSource = new MatTableDataSource<Exercise>();
-  private exChangedSubscription!: Subscription;
 
   readonly sort = viewChild.required(MatSort);
   readonly paginator = viewChild.required(MatPaginator);
 
-  ngOnInit() {
-    // this.dataSource.data = this.trainingService.getCompletedOrCancelledExercises();
-    this.exChangedSubscription = this.trainingService.finishedExercisesChanged.subscribe((exercises: Exercise[]) => {
-      this.dataSource.data = exercises;
-    });
+  private readonly syncFinishedExercises = effect(() => {
+    this.dataSource.data = this.trainingService.finishedExercisesChanged();
+  });
+
+  constructor() {
     this.trainingService.fetchCompletedOrCancelledExercises();
   }
 
@@ -75,7 +72,14 @@ export class PastTrainingsComponent implements OnInit, AfterViewInit, OnDestroy 
     this.dataSource.filter = filterValue.trim().toLowerCase();
   }
 
-  ngOnDestroy(): void {
-    this.exChangedSubscription?.unsubscribe();
+  exerciseDate(exercise: Exercise): Date | null {
+    const value = exercise.date as Date | { toDate?: () => Date } | undefined;
+    if (!value) {
+      return null;
+    }
+    if (typeof value === 'object' && 'toDate' in value && typeof value.toDate === 'function') {
+      return value.toDate();
+    }
+    return value instanceof Date ? value : null;
   }
 }

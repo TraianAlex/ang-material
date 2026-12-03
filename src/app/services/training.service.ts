@@ -1,6 +1,6 @@
-import { EnvironmentInjector, inject, runInInjectionContext, Service } from '@angular/core';
+import { EnvironmentInjector, inject, runInInjectionContext, Service, Signal, signal } from '@angular/core';
 import { AngularFirestore } from '@angular/fire/compat/firestore';
-import { Subject, Subscription } from 'rxjs';
+import { Subscription } from 'rxjs';
 import { map } from 'rxjs/operators';
 
 import { Exercise } from '../training/exercise.model';
@@ -12,29 +12,37 @@ export class TrainingService {
   private injector = inject(EnvironmentInjector);
   private uiService = inject(UiService);
 
-  exerciseChanged = new Subject<Exercise | null>();
-  exercisesChanged = new Subject<Exercise[] | null>();
-  finishedExercisesChanged = new Subject<Exercise[]>();
+  #exerciseChanged = signal<Exercise | null>(null);
+  exerciseChanged = this.#exerciseChanged.asReadonly();
+
+  #exercisesChanged = signal<Exercise[] | null>(null);
+  exercisesChanged = this.#exercisesChanged.asReadonly();
+
+  #finishedExercisesChanged = signal<Exercise[]>([]);
+  finishedExercisesChanged = this.#finishedExercisesChanged.asReadonly();
+
   // private availableExercises: Exercise[] = [
   //   { id: 'crunches', name: 'Crunches', duration: 30, calories: 8 },
   //   { id: 'touch-toes', name: 'Touch Toes', duration: 180, calories: 15 },
   //   { id: 'side-lunges', name: 'Side Lunges', duration: 120, calories: 18 },
   //   { id: 'burpees', name: 'Burpees', duration: 60, calories: 8 },
   // ];
-  private availableExercises: Exercise[] = [];
-  private runningExercise!: Exercise;
-  // private finishedExercises: Exercise[] = [];
+  // private availableExercises: Exercise[] = [];
+  #availableExercises = signal<Exercise[]>([]);
+  readonly availableExercises: Signal<Exercise[]> = this.#availableExercises.asReadonly();
+
+  #runningExercise = signal<Exercise | null>(null);
+  runningExercise = this.#runningExercise.asReadonly();
+
   private fbSubs: Subscription[] = [];
 
   fetchAvailableExercises() {
-    // return this.availableExercises.slice();
     this.uiService.loadingStateChanged.next(true);
     this.fbSubs.push(
       this.collection<Exercise>('availableExercices')
         .snapshotChanges()
         .pipe(
           map((docArray) => {
-            // throw new Error();
             return docArray.map((doc) => {
               return {
                 id: doc.payload.doc.id,
@@ -48,13 +56,13 @@ export class TrainingService {
         .subscribe({
           next: (exercises: Exercise[]) => {
             this.uiService.loadingStateChanged.next(false);
-            this.availableExercises = exercises;
-            this.exercisesChanged.next([...this.availableExercises]);
+            this.#availableExercises.set(exercises);
+            this.#exercisesChanged.set([...this.#availableExercises()]);
           },
-          error: (error) => {
+          error: () => {
             this.uiService.loadingStateChanged.next(false);
             this.uiService.showSnackbar('Fetching Exercises failed, please try again later', undefined, 3000);
-            this.exercisesChanged.next(null);
+            this.#exercisesChanged.set(null);
           },
         })
     );
@@ -62,47 +70,55 @@ export class TrainingService {
 
   startExercise(selectedId: string) {
     // this.firestore2.doc('availableExercices/' + selectedId).update({ lastSelected: new Date()});
-    this.runningExercise = this.availableExercises.find((ex) => ex.id === selectedId) as Exercise;
-    this.exerciseChanged.next({ ...this.runningExercise });
+    const exercise = this.#availableExercises().find((ex) => ex.id === selectedId);
+    if (!exercise) {
+      return;
+    }
+    this.#runningExercise.set(exercise);
+    this.#exerciseChanged.set({ ...exercise });
   }
 
   completeExercise() {
+    const running = this.#runningExercise();
+    if (!running) {
+      return;
+    }
     this.addDataToDatabase({
-      ...this.runningExercise,
+      ...running,
       date: new Date(),
       state: 'completed',
     });
-    this.runningExercise = ({} as Exercise);
-    this.exerciseChanged.next(null);
+    this.#runningExercise.set(null);
+    this.#exerciseChanged.set(null);
   }
 
   cancelExercise(progress: number) {
+    const running = this.#runningExercise();
+    if (!running) {
+      return;
+    }
     this.addDataToDatabase({
-      ...this.runningExercise,
-      duration: this.runningExercise.duration * (progress / 100),
-      calories: this.runningExercise.calories * (progress / 100),
+      ...running,
+      duration: running.duration * (progress / 100),
+      calories: running.calories * (progress / 100),
       date: new Date(),
       state: 'cancelled',
     });
-    this.runningExercise = ({} as Exercise);
-    this.exerciseChanged.next(null);
-  }
-
-  getRunningExercise() {
-    return { ...this.runningExercise };
+    this.#runningExercise.set(null);
+    this.#exerciseChanged.set(null);
   }
 
   fetchCompletedOrCancelledExercises() {
-    //return this.finishedExercises.slice();
     this.fbSubs.push(
       this.collection<Exercise>('finishedExercises')
         .valueChanges()
         .subscribe({
           next: (exercises: Exercise[]) => {
-            this.finishedExercisesChanged.next(exercises);
+            this.#finishedExercisesChanged.set(exercises);
           },
-          error: (error) => {
-            console.log(error);
+          error: () => {
+            this.uiService.showSnackbar('Fetching Completed or Cancelled Exercises failed, please try again later', undefined, 3000);
+            this.#finishedExercisesChanged.set([]);
           },
         })
     );

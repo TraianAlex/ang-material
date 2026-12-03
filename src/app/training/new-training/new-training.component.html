@@ -1,5 +1,5 @@
 <section>
-  <form (ngSubmit)="onStartTraining(f)" #f="ngForm">
+  <form (ngSubmit)="onStartTraining()">
     <mat-card class="card">
       <mat-card-header><mat-card-title>Time to start a workout!</mat-card-title></mat-card-header>
       <mat-card-content>
@@ -7,7 +7,12 @@
           @if (exercises(); as exercises) {
             <mat-form-field appearance="fill">
               <mat-label>Choose exercise</mat-label>
-              <mat-select ngModel name="exercise" required>
+              <mat-select
+                [ngModel]="selectedExerciseId()"
+                (ngModelChange)="selectedExerciseId.set($event)"
+                name="exercise"
+                required
+              >
                 @for (exercise of exercises; track exercise.id) {
                   <mat-option [value]="exercise.id">
                     {{ exercise.name }}
@@ -24,13 +29,13 @@
       @if (!isLoading()) {
         <mat-card-actions>
           @if (exercises()) {
-            <button mat-button type="submit" [disabled]="f.invalid">Start</button>
+            <button mat-button type="submit" [disabled]="!selectedExerciseId()">Start</button>
           }
           @if (!exercises()) {
             <button mat-button type="button" (click)="fetchExercises()">Fetch Again</button>
           }
         </mat-card-actions>
       }
-        </mat-card>
-      </form>
-    </section>
+    </mat-card>
+  </form>
+</section>

@@ -1,10 +1,10 @@
-import { Component, OnInit, OnDestroy, inject, signal } from '@angular/core';
-import { NgForm, FormsModule } from '@angular/forms';
+import { Component, inject, signal, Signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 // import { Firestore, collectionData, collection } from '@angular/fire/firestore';
-import { Subscription } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
-import { TrainingService } from '@services/training.service';
-import { UiService } from '@services/ui.service';
+import { TrainingService } from '../../services/training.service';
+import { UiService } from '../../services/ui.service';
 import { Exercise } from '../exercise.model';
 import { MatCard, MatCardHeader, MatCardTitle, MatCardContent, MatCardActions } from '@angular/material/card';
 import { MatFormField, MatLabel } from '@angular/material/form-field';
@@ -31,7 +31,7 @@ import { MatButton } from '@angular/material/button';
     MatButton,
   ],
 })
-export class NewTrainingComponent implements OnInit, OnDestroy {
+export class NewTrainingComponent {
   private trainingService = inject(TrainingService);
   private uiService = inject(UiService);
 
@@ -42,25 +42,17 @@ export class NewTrainingComponent implements OnInit, OnDestroy {
   //   { value: 'side-lunges', viewValue: 'Side Lunges' },
   //   { value: 'burpees', viewValue: 'Burpees' },
   // ];
-  exercises = signal<Exercise[] | null>([]);
-  // exercises$!: Observable<Exercise[]>;
-  exerciseSubscription!: Subscription;
+  selectedExerciseId = signal('');
   isLoading = signal(false);
-  private loadingSubs!: Subscription;
+  readonly exercises: Signal<Exercise[]> = this.trainingService.availableExercises;
 
-  ngOnInit(): void {
-    this.loadingSubs = this.uiService.loadingStateChanged.subscribe((isLoading) => {
-      this.isLoading.set(isLoading);
+  constructor() {
+    this.uiService.loadingStateChanged.pipe(takeUntilDestroyed()).subscribe((isLoading) => {
+      this.isLoading.set(isLoading as boolean);
     });
-    // this.exercises = this.trainingService.getAvailableExercises();
-
     // const data = collection(this.firestore, 'availableExercices');
     // this.exercises$ = collectionData(data);
-
     // this.exercises$ = this.firestore.collection<Exercise>('availableExercices').valueChanges();
-    this.exerciseSubscription = this.trainingService.exercisesChanged.subscribe((exercises) => {
-      this.exercises.set(exercises);
-    });
     this.fetchExercises();
   }
 
@@ -68,15 +60,11 @@ export class NewTrainingComponent implements OnInit, OnDestroy {
     this.trainingService.fetchAvailableExercises();
   }
 
-  // onStartTraining() {
-  //   this.trainingStart.emit();
-  // }
-  onStartTraining(form: NgForm) {
-    this.trainingService.startExercise(form.value.exercise);
-  }
-
-  ngOnDestroy(): void {
-    this.exerciseSubscription?.unsubscribe();
-    this.loadingSubs?.unsubscribe();
+  onStartTraining() {
+    const exerciseId = this.selectedExerciseId();
+    if (!exerciseId) {
+      return;
+    }
+    this.trainingService.startExercise(exerciseId);
   }
 }

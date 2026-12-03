@@ -1,5 +1,4 @@
-import { Component, OnInit, OnDestroy, inject, signal } from '@angular/core';
-import { Subscription } from 'rxjs';
+import { Component, computed, inject } from '@angular/core';
 
 import { TrainingService } from '../services/training.service';
 import { MatTabGroup, MatTab } from '@angular/material/tabs';
@@ -13,19 +12,8 @@ import { CurrentTrainingComponent } from './current-training/current-training.co
   styleUrls: ['./training.component.scss'],
   imports: [MatTabGroup, MatTab, NewTrainingComponent, PastTrainingsComponent, CurrentTrainingComponent],
 })
-export class TrainingComponent implements OnInit, OnDestroy {
+export class TrainingComponent {
   private trainingService = inject(TrainingService);
 
-  ongoingTraining = signal(false);
-  exerciseSubscription!: Subscription;
-
-  ngOnInit() {
-    this.exerciseSubscription = this.trainingService.exerciseChanged.subscribe((exercise) => {
-      this.ongoingTraining.set(!!exercise);
-    });
-  }
-
-  ngOnDestroy(): void {
-    this.exerciseSubscription?.unsubscribe();
-  }
+  ongoingTraining = computed(() => this.trainingService.exerciseChanged() != null);
 }
