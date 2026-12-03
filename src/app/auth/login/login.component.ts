@@ -2,8 +2,8 @@ import { Component, OnInit, OnDestroy, inject } from '@angular/core';
 import { FormControl, FormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Subscription } from 'rxjs';
 
-import { AuthService } from '@services/auth.service';
-import { UiService } from '@services/ui.service';
+import { AuthService } from '../../services/auth.service';
+import { UiService } from '../../services/ui.service';
 import { MatGridList, MatGridTile } from '@angular/material/grid-list';
 import { MatFormField, MatHint, MatError } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
@@ -36,7 +36,7 @@ export class LoginComponent implements OnInit, OnDestroy {
   private loadingSubs!: Subscription;
 
   ngOnInit(): void {
-    this.loadingSubs = this.uiService.loadingStateChanged.subscribe((isLoading) => {
+    this.loadingSubs = this.uiService.loadingStateChanged.subscribe((isLoading: boolean) => {
       this.isLoading = isLoading;
     });
     this.loginForm = new FormGroup({
