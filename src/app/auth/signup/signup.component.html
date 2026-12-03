@@ -48,8 +48,8 @@
             name="birthdate"
             required
             />
-          <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
-          <mat-datepicker #picker></mat-datepicker>
+          <mat-datepicker-toggle matSuffix [for]="picker" />
+          <mat-datepicker #picker />
         </mat-form-field>
       </mat-grid-tile>
       <mat-grid-tile>
@@ -64,7 +64,7 @@
             </button>
           }
           @if (isLoading) {
-            <mat-spinner></mat-spinner>
+            <mat-spinner />
           }
         </mat-grid-tile>
       </mat-grid-list>

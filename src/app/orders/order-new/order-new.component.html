@@ -3,20 +3,20 @@
   <mat-card-content>
     <mat-form-field>
       <input matInput placeholder="Simple Date" [matDatepicker]="simpleDate" />
-      <mat-datepicker-toggle matSuffix [for]="simpleDate"> </mat-datepicker-toggle>
-      <mat-datepicker #simpleDate></mat-datepicker>
+      <mat-datepicker-toggle matSuffix [for]="simpleDate" />
+      <mat-datepicker #simpleDate />
     </mat-form-field>
 
     <mat-form-field>
       <input matInput placeholder="Filtered Date" [min]="minDate" [matDatepicker]="dateFilter" />
-      <mat-datepicker-toggle matSuffix [for]="dateFilter"> </mat-datepicker-toggle>
-      <mat-datepicker #dateFilter></mat-datepicker>
+      <mat-datepicker-toggle matSuffix [for]="dateFilter" />
+      <mat-datepicker #dateFilter />
     </mat-form-field>
 
     <mat-form-field>
       <input matInput placeholder="Valid Date" [min]="minDate" [matDatepicker]="dateValid" [formControl]="dateCtrl" />
-      <mat-datepicker-toggle matSuffix [for]="dateValid"> </mat-datepicker-toggle>
-      <mat-datepicker #dateValid></mat-datepicker>
+      <mat-datepicker-toggle matSuffix [for]="dateValid" />
+      <mat-datepicker #dateValid />
       @if (dateCtrl.hasError('required')) {
         <mat-error align="end"> A valid date mm/dd/yyyy is required </mat-error>
       }

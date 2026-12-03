@@ -1,10 +1,10 @@
 <mat-drawer-container class="container" autosize>
   <mat-drawer mode="side" #drawer class="sidenav">
-    <app-sidenav-list (closeSidenav)="drawer.close()"></app-sidenav-list>
+    <app-sidenav-list (closeSidenav)="drawer.close()" />
   </mat-drawer>
   <mat-drawer-content>
-    <app-header (sidenavToggle)="drawer.toggle()"></app-header>
+    <app-header (sidenavToggle)="drawer.toggle()" />
 
-    <router-outlet></router-outlet>
+    <router-outlet />
   </mat-drawer-content>
 </mat-drawer-container>
