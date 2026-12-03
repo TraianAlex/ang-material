@@ -1,7 +1,6 @@
-import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
+import { Route } from '@angular/router';
 
-const routes: Routes = [
+export const CUSTOMERS: Route[] = [
   {
     path: '',
     loadComponent: () => import('./customer-list/customer-list.component').then((m) => m.CustomerListComponent),
@@ -15,9 +14,3 @@ const routes: Routes = [
     loadComponent: () => import('./customer-new/customer-new.component').then((m) => m.CustomerNewComponent),
   },
 ];
-
-@NgModule({
-  imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule],
-})
-export class CustomersRoutingModule {}

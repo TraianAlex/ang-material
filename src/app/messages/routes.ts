@@ -1,7 +1,6 @@
-import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
+import { Route } from '@angular/router';
 
-const routes: Routes = [
+export const MESSAGES: Route[] = [
   {
     path: '',
     loadComponent: () => import('./message-list/message-list.component').then((m) => m.MessageListComponent),
@@ -11,9 +10,3 @@ const routes: Routes = [
     loadComponent: () => import('./message-new/message-new.component').then((m) => m.MessageNewComponent),
   },
 ];
-
-@NgModule({
-  imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule],
-})
-export class MessagesRoutingModule {}

@@ -20,8 +20,7 @@ export class AuthGuard  {
       return this.router.navigate(['/login']);
     }
   }
-  // for lazy loading
-  canLoad(
+  canMatch(
     route: Route,
     segments: UrlSegment[]
   ): boolean | UrlTree | Observable<boolean | UrlTree> | Promise<boolean | UrlTree> {

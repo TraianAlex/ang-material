@@ -1,26 +1,23 @@
-import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
-
 import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
-import { BrowserModule, bootstrapApplication } from '@angular/platform-browser';
-import { AppRoutingModule } from './app/app-routing.module';
+import { bootstrapApplication } from '@angular/platform-browser';
+import { provideRouter } from '@angular/router';
 import { provideAnimations } from '@angular/platform-browser/animations';
 import { AngularFireModule } from '@angular/fire/compat';
+import { AngularFireAuthModule } from '@angular/fire/compat/auth';
+import { AngularFirestoreModule } from '@angular/fire/compat/firestore';
 import { environment } from './environments/environment';
-import { AuthModule } from './app/auth/auth.module';
 import { AppComponent } from './app/app.component';
 import { importProvidersFrom } from '@angular/core';
 import { provideNativeDateAdapter } from '@angular/material/core';
+import { routes } from './app/routes';
 
 bootstrapApplication(AppComponent, {
   providers: [
+    provideRouter(routes),
     importProvidersFrom(
-      BrowserModule,
-      AppRoutingModule,
-      // provideFirebaseApp(() => initializeApp(environment.firebase)),
-      // provideAuth(() => getAuth()),
-      // provideFirestore(() => getFirestore()),
-      AngularFireModule.initializeApp(environment.firebase), // working only with "skipLibCheck": true tsconfig
-      AuthModule,
+      AngularFireModule.initializeApp(environment.firebase),
+      AngularFireAuthModule,
+      AngularFirestoreModule,
     ),
     provideHttpClient(withXhr(), withInterceptorsFromDi()),
     provideAnimations(),
