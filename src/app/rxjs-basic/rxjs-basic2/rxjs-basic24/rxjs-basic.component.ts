@@ -1,12 +1,16 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Observable, from, last } from 'rxjs';
+import { MatButton } from '@angular/material/button';
+import { MatCard, MatCardTitle } from '@angular/material/card';
+import { MatFormField, MatLabel } from '@angular/material/form-field';
+import { MatInput } from '@angular/material/input';
 
 
-import { MaterialModule } from '../../../material.module';
+
 @Component({
     selector: 'app-rxjs-basic',
-    imports: [MaterialModule, RouterLink],
+    imports: [RouterLink, MatCard, MatCardTitle, MatFormField, MatLabel, MatInput, MatButton],
     templateUrl: './rxjs-basic.component.html',
     styleUrls: ['./rxjs-basic.component.scss']
 })

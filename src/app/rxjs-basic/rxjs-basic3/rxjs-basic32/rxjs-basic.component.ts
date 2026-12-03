@@ -1,12 +1,14 @@
 import { Component, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Subject, delay, exhaustMap, from, toArray } from 'rxjs';
+import { MatButton } from '@angular/material/button';
+import { MatCard, MatCardTitle } from '@angular/material/card';
 
 
-import { MaterialModule } from '../../../material.module';
+
 @Component({
     selector: 'app-rxjs-basic',
-    imports: [MaterialModule, RouterLink],
+    imports: [RouterLink, MatCard, MatCardTitle, MatButton],
     templateUrl: './rxjs-basic.component.html',
     styleUrls: ['./rxjs-basic.component.scss']
 })

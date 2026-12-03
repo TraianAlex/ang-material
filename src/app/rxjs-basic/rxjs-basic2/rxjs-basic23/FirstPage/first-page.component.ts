@@ -1,4 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
+import { MatCard, MatCardTitle } from '@angular/material/card';
 
 import { Subject } from 'rxjs';
 import { filter, takeUntil } from 'rxjs/operators';
@@ -8,12 +9,12 @@ interface Weather {
   temperature: number;
 }
 
-import { MaterialModule } from '../../../../material.module';
+
 @Component({
     selector: 'first-page',
     templateUrl: './first-page.component.html',
     styleUrls: ['./first-page.component.css'],
-    imports: [MaterialModule]
+    imports: [MatCard, MatCardTitle]
 })
 export class FirstPageComponent implements OnInit, OnDestroy {
   displayWeather: Weather[] = [];

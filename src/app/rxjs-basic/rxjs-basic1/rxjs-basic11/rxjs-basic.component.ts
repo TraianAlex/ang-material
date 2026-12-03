@@ -1,15 +1,20 @@
 import { Component, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { BehaviorSubject } from 'rxjs';
+import { MatButton } from '@angular/material/button';
+import { MatCard, MatCardActions, MatCardHeader, MatCardTitle } from '@angular/material/card';
+import { MatDivider } from '@angular/material/divider';
+import { MatFormField, MatLabel } from '@angular/material/form-field';
+import { MatInput } from '@angular/material/input';
 
 
 const SNOWMAN_IMAGE = '../assets/icons/snowman image.jpg';
 const SUN_IMAGE = '../assets/icons/sun.jpg';
 
-import { MaterialModule } from '../../../material.module';
+
 @Component({
     selector: 'app-rxjs-basic',
-    imports: [MaterialModule, RouterLink],
+    imports: [RouterLink, MatCard, MatCardHeader, MatCardTitle, MatDivider, MatCardActions, MatFormField, MatLabel, MatInput, MatButton],
     templateUrl: './rxjs-basic.component.html',
     styleUrls: ['./rxjs-basic.component.scss']
 })

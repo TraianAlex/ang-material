@@ -1,13 +1,15 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { MatButton } from '@angular/material/button';
+import { MatCard } from '@angular/material/card';
 
 import { FirstPageComponent } from './FirstPage/first-page.component';
 import { SecondPageComponent } from './SecondPage/second-page.component';
 
-import { MaterialModule } from '../../../material.module';
+
 @Component({
     selector: 'app-rxjs-basic',
-    imports: [MaterialModule, RouterLink, FirstPageComponent, SecondPageComponent],
+    imports: [RouterLink, FirstPageComponent, SecondPageComponent, MatCard, MatButton],
     templateUrl: './rxjs-basic.component.html',
     styleUrls: ['./rxjs-basic.component.scss']
 })

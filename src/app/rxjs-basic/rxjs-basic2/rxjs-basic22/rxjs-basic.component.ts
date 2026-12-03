@@ -1,6 +1,8 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Subject, filter } from 'rxjs';
+import { MatButton } from '@angular/material/button';
+import { MatCard, MatCardTitle } from '@angular/material/card';
 
 
 interface Weather {
@@ -8,10 +10,10 @@ interface Weather {
   temperature: number;
 }
 
-import { MaterialModule } from '../../../material.module';
+
 @Component({
     selector: 'app-rxjs-basic',
-    imports: [MaterialModule, RouterLink],
+    imports: [RouterLink, MatCard, MatCardTitle, MatButton],
     templateUrl: './rxjs-basic.component.html',
     styleUrls: ['./rxjs-basic.component.scss']
 })
