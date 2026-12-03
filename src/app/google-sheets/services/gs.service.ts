@@ -330,13 +330,13 @@ export class GsService {
     // }
     return this.http
       .put(
-        `https://sheets.googleapis.com/v4/spreadsheets/1pt4khy_xZtAyl4lm9ejDLuF-HkuChFqKuSxFuhbeVuI/values/test1!A1:B2?valueInputOption=USER_ENTERED`,
+        `https://sheets.googleapis.com/v4/spreadsheets/1pt4khy_xZtAyl4lm9ejDLuF-HkuChFqKuSxFuhbeVuI/values/test1!A2:B3?valueInputOption=USER_ENTERED`,
         {
-          range: 'A1:B2',
+          range: 'A2:B3',
           majorDimension: 'ROWS',
           values: [
             ['Hello', 'World'],
-            ['Hello', 'World'],
+            ['Hello2', 'World2'],
           ],
         }
       )

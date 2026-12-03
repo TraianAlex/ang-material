@@ -29,10 +29,12 @@ delay, of, switchMap
         <span>Display Weather Data</span>
       </mat-card-title>
     </mat-card-title>
-    <mat-card-title class="weather-data" *ngFor="let weather of displayWeather">
-      <span>City: {{ weather.city }}</span>
-      <span>Temperature: {{ weather.temperature }} F</span>
-      <span>Humidity: {{ weather.humidity }}</span>
-    </mat-card-title>
+    @for (weather of displayWeather; track weather) {
+      <mat-card-title class="weather-data">
+        <span>City: {{ weather.city }}</span>
+        <span>Temperature: {{ weather.temperature }} F</span>
+        <span>Humidity: {{ weather.humidity }}</span>
+      </mat-card-title>
+    }
   </mat-card>
 </div>

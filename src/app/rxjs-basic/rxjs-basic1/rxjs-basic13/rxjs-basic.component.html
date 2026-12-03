@@ -22,10 +22,16 @@ ReplaySubject
 
   <mat-card class="weather-content">
     <mat-card-title class="weather-header">
-      <span *ngIf="!temperatureDataList.length">No Values Listed</span>
-      <span *ngIf="temperatureDataList.length">Replayed Subscription Values</span>
+      @if (!temperatureDataList.length) {
+        <span>No Values Listed</span>
+      }
+      @if (temperatureDataList.length) {
+        <span>Replayed Subscription Values</span>
+      }
 
-      <li *ngFor="let temp of temperatureDataList">{{ temp }} F</li>
+      @for (temp of temperatureDataList; track temp) {
+        <li>{{ temp }} F</li>
+      }
     </mat-card-title>
   </mat-card>
 </div>

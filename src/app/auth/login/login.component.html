@@ -16,10 +16,14 @@
         </mat-form-field>
       </mat-grid-tile>
       <mat-grid-tile style="margin-top: -20px">
-        <button *ngIf="!isLoading" type="submit" mat-raised-button color="primary" [disabled]="loginForm.invalid">
-          Submit
-        </button>
-        <mat-spinner *ngIf="isLoading"></mat-spinner>
+        @if (!isLoading) {
+          <button type="submit" mat-raised-button color="primary" [disabled]="loginForm.invalid">
+            Submit
+          </button>
+        }
+        @if (isLoading) {
+          <mat-spinner></mat-spinner>
+        }
       </mat-grid-tile>
     </mat-grid-list>
   </form>

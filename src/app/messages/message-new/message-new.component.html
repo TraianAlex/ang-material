@@ -13,11 +13,13 @@
           matInput
           [matAutocomplete]="auto"
           required
-        />
+          />
         <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete">
-          <mat-option *ngFor="let priority of priorities" [value]="priority">
-            {{ priority }}
-          </mat-option>
+          @for (priority of priorities; track priority) {
+            <mat-option [value]="priority">
+              {{ priority }}
+            </mat-option>
+          }
         </mat-autocomplete>
       </mat-form-field>
 
@@ -29,11 +31,13 @@
           matInput
           [matAutocomplete]="auto2"
           required
-        />
+          />
         <mat-autocomplete autoActiveFirstOption #auto2="matAutocomplete" [displayWith]="getDepartmentName">
-          <mat-option *ngFor="let department of departments" [value]="department">
-            {{ department.name }}
-          </mat-option>
+          @for (department of departments; track department) {
+            <mat-option [value]="department">
+              {{ department.name }}
+            </mat-option>
+          }
         </mat-autocomplete>
       </mat-form-field>
       <div>

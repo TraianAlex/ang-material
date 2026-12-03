@@ -19,9 +19,13 @@ delay, exhaustMap, from, toArray
         <span>Completed Call Count: {{ callCount }}</span>
       </mat-card-title>
     </mat-card-title>
-    <mat-card-title class="weather-data" *ngIf="temperatureDataList.length">
-      <span>Replayed Subscription Values</span>
-      <li *ngFor="let temp of temperatureDataList">{{ temp }} F</li>
-    </mat-card-title>
+    @if (temperatureDataList.length) {
+      <mat-card-title class="weather-data">
+        <span>Replayed Subscription Values</span>
+        @for (temp of temperatureDataList; track temp) {
+          <li>{{ temp }} F</li>
+        }
+      </mat-card-title>
+    }
   </mat-card>
 </div>

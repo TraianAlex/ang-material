@@ -17,7 +17,9 @@
       <input matInput placeholder="Valid Date" [min]="minDate" [matDatepicker]="dateValid" [formControl]="dateCtrl" />
       <mat-datepicker-toggle matSuffix [for]="dateValid"> </mat-datepicker-toggle>
       <mat-datepicker #dateValid></mat-datepicker>
-      <mat-error align="end" *ngIf="dateCtrl.hasError('required')"> A valid date mm/dd/yyyy is required </mat-error>
+      @if (dateCtrl.hasError('required')) {
+        <mat-error align="end"> A valid date mm/dd/yyyy is required </mat-error>
+      }
     </mat-form-field>
   </mat-card-content>
 </mat-card>

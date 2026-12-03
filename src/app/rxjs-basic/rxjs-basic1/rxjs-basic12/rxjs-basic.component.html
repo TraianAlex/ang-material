@@ -17,24 +17,26 @@ Subject
   <mat-card class="weather-content">
     <mat-card-title class="weather-header"
       ><span>Current Temperature: {{ displayTemperatureText }}</span></mat-card-title
-    >
-    <button
-      *ngIf="isTouched && !isCelsius"
-      mat-raised-button
-      color="primary"
-      (click)="convertToCelsius()"
-      class="temperature-button"
-    >
-      Convert To Celsius
-    </button>
-    <button
-      *ngIf="isTouched && isCelsius"
-      mat-raised-button
-      color="primary"
-      (click)="convertToFahrenheit()"
-      class="temperature-button"
-    >
-      Convert To Fahrenheit
-    </button>
-  </mat-card>
-</div>
+      >
+      @if (isTouched && !isCelsius) {
+        <button
+          mat-raised-button
+          color="primary"
+          (click)="convertToCelsius()"
+          class="temperature-button"
+          >
+          Convert To Celsius
+        </button>
+      }
+      @if (isTouched && isCelsius) {
+        <button
+          mat-raised-button
+          color="primary"
+          (click)="convertToFahrenheit()"
+          class="temperature-button"
+          >
+          Convert To Fahrenheit
+        </button>
+      }
+    </mat-card>
+  </div>

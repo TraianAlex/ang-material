@@ -7,9 +7,11 @@ Map
   <mat-card class="weather-content">
     <mat-form-field class="weather-form">
       <mat-select [(ngModel)]="selectedDay">
-        <mat-option *ngFor="let day of weekdays" [value]="day">
-          {{ day }}
-        </mat-option>
+        @for (day of weekdays; track day) {
+          <mat-option [value]="day">
+            {{ day }}
+          </mat-option>
+        }
       </mat-select>
     </mat-form-field>
     <mat-form-field class="weather-form">

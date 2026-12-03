@@ -25,8 +25,12 @@ combineLatestWith
 
   <mat-card class="weather-content">
     <mat-card-title class="weather-header">
-      <span *ngIf="!displayText">No Values Listed</span>
-      <span *ngIf="displayText">{{ displayText }}</span>
+      @if (!displayText) {
+        <span>No Values Listed</span>
+      }
+      @if (displayText) {
+        <span>{{ displayText }}</span>
+      }
     </mat-card-title>
   </mat-card>
 </div>
