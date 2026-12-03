@@ -8,7 +8,7 @@ describe('GoogleSheetsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [GoogleSheetsComponent],
+      imports: [GoogleSheetsComponent],
     }).compileComponents();
 
     fixture = TestBed.createComponent(GoogleSheetsComponent);

@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ReplaySubject, Subscription } from 'rxjs';
-import { MaterialModule } from '../../../material.module';
 
+
+import { MaterialModule } from '../../../material.module';
 @Component({
     selector: 'app-rxjs-basic',
     imports: [MaterialModule, RouterLink],

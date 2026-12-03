@@ -8,9 +8,8 @@ describe('OrderNewComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ OrderNewComponent ]
-    })
-    .compileComponents();
+      imports: [OrderNewComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(OrderNewComponent);
     component = fixture.componentInstance;

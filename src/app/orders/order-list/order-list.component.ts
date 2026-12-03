@@ -1,15 +1,66 @@
 import { AfterViewInit, Component, OnInit, ViewChild } from '@angular/core';
 import { MatPaginator, PageEvent } from '@angular/material/paginator';
-import { MatSort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
+import { MatSort, MatSortHeader } from '@angular/material/sort';
+import {
+  MatTableDataSource,
+  MatTable,
+  MatColumnDef,
+  MatHeaderCellDef,
+  MatHeaderCell,
+  MatCellDef,
+  MatCell,
+  MatFooterCellDef,
+  MatFooterCell,
+  MatHeaderRowDef,
+  MatHeaderRow,
+  MatRowDef,
+  MatRow,
+  MatFooterRowDef,
+  MatFooterRow,
+} from '@angular/material/table';
 
 import { ELEMENT_DATA, OrderType } from '../../data/mock-data';
+import { MatTabGroup, MatTab, MatTabContent } from '@angular/material/tabs';
+import { RouterLink } from '@angular/router';
+import { MatButton } from '@angular/material/button';
+import { MatCheckbox } from '@angular/material/checkbox';
+import { ArticlesComponent } from '../articles/articles.component';
+import { StepperComponent } from '../stepper/stepper.component';
+import { CurrencyPipe, DatePipe } from '@angular/common';
 
 @Component({
-    selector: 'app-order-list',
-    templateUrl: './order-list.component.html',
-    styleUrls: ['./order-list.component.scss'],
-    standalone: false
+  selector: 'app-order-list',
+  templateUrl: './order-list.component.html',
+  styleUrls: ['./order-list.component.scss'],
+  imports: [
+    MatTabGroup,
+    MatTab,
+    RouterLink,
+    MatButton,
+    MatTable,
+    MatSort,
+    MatColumnDef,
+    MatHeaderCellDef,
+    MatHeaderCell,
+    MatCheckbox,
+    MatCellDef,
+    MatCell,
+    MatFooterCellDef,
+    MatFooterCell,
+    MatSortHeader,
+    MatHeaderRowDef,
+    MatHeaderRow,
+    MatRowDef,
+    MatRow,
+    MatFooterRowDef,
+    MatFooterRow,
+    MatPaginator,
+    MatTabContent,
+    ArticlesComponent,
+    StepperComponent,
+    CurrencyPipe,
+    DatePipe,
+  ],
 })
 export class OrderListComponent implements OnInit, AfterViewInit {
   displayedColumns: string[] = ['action', 'orderNumber', 'orderDate', 'description', 'total', 'actions'];

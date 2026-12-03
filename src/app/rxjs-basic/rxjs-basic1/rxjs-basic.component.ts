@@ -1,7 +1,8 @@
 import { Component } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
-import { MaterialModule } from '../../material.module';
 
+
+import { MaterialModule } from '../../material.module';
 @Component({
     selector: 'app-rxjs-basic',
     imports: [MaterialModule, RouterLink, RouterOutlet],

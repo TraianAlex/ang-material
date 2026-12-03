@@ -8,9 +8,8 @@ describe('OrderListComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ OrderListComponent ]
-    })
-    .compileComponents();
+      imports: [OrderListComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(OrderListComponent);
     component = fixture.componentInstance;

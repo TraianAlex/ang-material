@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule } from '@angular/forms';
 
 import { OrdersRoutingModule } from './orders-routing.module';
-import { ArticlesModule } from './articles/articles.modules';
+
 
 import { OrdersComponent } from './orders.component';
 import { OrderListComponent } from './order-list/order-list.component';
@@ -25,12 +25,10 @@ import { MatStepperModule } from '@angular/material/stepper';
 // import { MatMomentDateModule } from '@angular/material-moment-adapter';
 
 @NgModule({
-  declarations: [OrdersComponent, OrderListComponent, OrderNewComponent, StepperComponent],
   imports: [
     CommonModule,
     ReactiveFormsModule,
     OrdersRoutingModule,
-    ArticlesModule,
     MatTabsModule,
     MatButtonModule,
     MatCardModule,
@@ -44,6 +42,10 @@ import { MatStepperModule } from '@angular/material/stepper';
     MatTableModule,
     MatPaginatorModule,
     MatStepperModule,
-  ],
+    OrdersComponent,
+    OrderListComponent,
+    OrderNewComponent,
+    StepperComponent,
+],
 })
 export class OrdersModule {}

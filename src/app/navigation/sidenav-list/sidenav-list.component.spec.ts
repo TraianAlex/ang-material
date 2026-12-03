@@ -8,9 +8,8 @@ describe('SidenavListComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ SidenavListComponent ]
-    })
-    .compileComponents();
+      imports: [SidenavListComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(SidenavListComponent);
     component = fixture.componentInstance;

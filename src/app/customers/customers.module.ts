@@ -19,13 +19,6 @@ import { MatDialogModule } from '@angular/material/dialog';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 
 @NgModule({
-  declarations: [
-    CustomersComponent,
-    CustomerListComponent,
-    CustomerCardComponent,
-    CustomerNewComponent,
-    RepDialogComponent,
-  ],
   imports: [
     CommonModule,
     CustomersRoutingModule,
@@ -39,6 +32,11 @@ import { MatSnackBarModule } from '@angular/material/snack-bar';
     MatRadioModule,
     MatDialogModule,
     MatSnackBarModule,
+    CustomersComponent,
+    CustomerListComponent,
+    CustomerCardComponent,
+    CustomerNewComponent,
+    RepDialogComponent,
   ],
 })
 export class CustomersModule {}

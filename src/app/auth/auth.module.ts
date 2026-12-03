@@ -6,12 +6,18 @@ import { AngularFirestoreModule } from '@angular/fire/compat/firestore';
 import { SignupComponent } from './signup/signup.component';
 import { LoginComponent } from './login/login.component';
 
-import { SharedModule } from '../shared/shared.module';
+
 import { AuthRoutingModule } from './auth-routing.module';
 
 @NgModule({
-  declarations: [SignupComponent, LoginComponent],
-  imports: [ReactiveFormsModule, AuthRoutingModule, AngularFireAuthModule, AngularFirestoreModule, SharedModule],
+  imports: [
+    ReactiveFormsModule,
+    AuthRoutingModule,
+    AngularFireAuthModule,
+    AngularFirestoreModule,
+    SignupComponent,
+    LoginComponent,
+],
   exports: [],
 })
 export class AuthModule {}

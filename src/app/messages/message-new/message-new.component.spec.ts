@@ -8,9 +8,8 @@ describe('MessageNewComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ MessageNewComponent ]
-    })
-    .compileComponents();
+      imports: [MessageNewComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(MessageNewComponent);
     component = fixture.componentInstance;

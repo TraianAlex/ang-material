@@ -8,9 +8,8 @@ describe('FootballStandingsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ FootballStandingsComponent ]
-    })
-    .compileComponents();
+      imports: [FootballStandingsComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(FootballStandingsComponent);
     component = fixture.componentInstance;

@@ -1,17 +1,35 @@
 import { Component, EventEmitter, OnInit, Output, OnDestroy, inject } from '@angular/core';
-import { NgForm } from '@angular/forms';
+import { NgForm, FormsModule } from '@angular/forms';
 // import { Firestore, collectionData, collection } from '@angular/fire/firestore';
 import { Observable, Subscription } from 'rxjs';
 
 import { TrainingService } from '@services/training.service';
 import { UiService } from '@services/ui.service';
 import { Exercise } from '../exercise.model';
+import { MatCard, MatCardHeader, MatCardTitle, MatCardContent, MatCardActions } from '@angular/material/card';
+import { MatFormField, MatLabel } from '@angular/material/form-field';
+import { MatSelect, MatOption } from '@angular/material/select';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import { MatButton } from '@angular/material/button';
 
 @Component({
-    selector: 'app-new-training',
-    templateUrl: './new-training.component.html',
-    styleUrls: ['./new-training.component.scss'],
-    standalone: false
+  selector: 'app-new-training',
+  templateUrl: './new-training.component.html',
+  styleUrls: ['./new-training.component.scss'],
+  imports: [
+    FormsModule,
+    MatCard,
+    MatCardHeader,
+    MatCardTitle,
+    MatCardContent,
+    MatFormField,
+    MatLabel,
+    MatSelect,
+    MatOption,
+    MatProgressSpinner,
+    MatCardActions,
+    MatButton,
+  ],
 })
 export class NewTrainingComponent implements OnInit, OnDestroy {
   private trainingService = inject(TrainingService);
@@ -41,7 +59,7 @@ export class NewTrainingComponent implements OnInit, OnDestroy {
 
     // this.exercises$ = this.firestore.collection<Exercise>('availableExercices').valueChanges();
     this.exerciseSubscription = this.trainingService.exercisesChanged.subscribe(
-      (exercises) => (this.exercises = exercises)
+      (exercises) => (this.exercises = exercises),
     );
     this.fetchExercises();
   }

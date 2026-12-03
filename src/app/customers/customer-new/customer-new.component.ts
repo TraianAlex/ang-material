@@ -1,10 +1,15 @@
 import { Component, OnInit, inject } from '@angular/core';
-import { FormControl, FormGroupDirective, NgForm, Validators } from '@angular/forms';
+import { FormControl, FormGroupDirective, NgForm, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ErrorStateMatcher } from '@angular/material/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 
 import { RepDialogComponent } from '../rep-dialog/rep-dialog.component';
+import { MatCard, MatCardTitle, MatCardContent, MatCardActions } from '@angular/material/card';
+import { MatFormField, MatHint, MatError, MatPrefix, MatSuffix } from '@angular/material/form-field';
+import { MatInput } from '@angular/material/input';
+import { MatIcon } from '@angular/material/icon';
+import { MatButton } from '@angular/material/button';
 
 /** Error when invalid control is dirty, touched, or submitted. */
 export class MyErrorStateMatcher implements ErrorStateMatcher {
@@ -15,10 +20,25 @@ export class MyErrorStateMatcher implements ErrorStateMatcher {
 }
 
 @Component({
-    selector: 'app-customer-new',
-    templateUrl: './customer-new.component.html',
-    styleUrls: ['./customer-new.component.scss'],
-    standalone: false
+  selector: 'app-customer-new',
+  templateUrl: './customer-new.component.html',
+  styleUrls: ['./customer-new.component.scss'],
+  imports: [
+    MatCard,
+    MatCardTitle,
+    MatCardContent,
+    FormsModule,
+    MatFormField,
+    MatInput,
+    ReactiveFormsModule,
+    MatHint,
+    MatError,
+    MatPrefix,
+    MatIcon,
+    MatSuffix,
+    MatCardActions,
+    MatButton,
+  ],
 })
 export class CustomerNewComponent implements OnInit {
   dialog = inject(MatDialog);

@@ -8,9 +8,8 @@ describe('RepDialogComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ RepDialogComponent ]
-    })
-    .compileComponents();
+      imports: [RepDialogComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(RepDialogComponent);
     component = fixture.componentInstance;

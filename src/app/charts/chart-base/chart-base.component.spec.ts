@@ -8,9 +8,8 @@ describe('ChartBaseComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ ChartBaseComponent ]
-    })
-    .compileComponents();
+      imports: [ChartBaseComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(ChartBaseComponent);
     component = fixture.componentInstance;

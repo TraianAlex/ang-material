@@ -2,12 +2,16 @@ import { Component, EventEmitter, OnDestroy, OnInit, Output, inject } from '@ang
 import { Subscription } from 'rxjs';
 
 import { AuthService } from '@services/auth.service';
+import { MatButton } from '@angular/material/button';
+import { RouterLink } from '@angular/router';
+import { MatNavList, MatListItem, MatListItemTitle, MatListItemIcon } from '@angular/material/list';
+import { MatIcon } from '@angular/material/icon';
 
 @Component({
-    selector: 'app-sidenav-list',
-    templateUrl: './sidenav-list.component.html',
-    styleUrls: ['./sidenav-list.component.scss'],
-    standalone: false
+  selector: 'app-sidenav-list',
+  templateUrl: './sidenav-list.component.html',
+  styleUrls: ['./sidenav-list.component.scss'],
+  imports: [MatButton, RouterLink, MatNavList, MatListItem, MatListItemTitle, MatIcon, MatListItemIcon],
 })
 export class SidenavListComponent implements OnInit, OnDestroy {
   private authService = inject(AuthService);

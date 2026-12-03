@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { MaterialModule } from '@app/material.module';
+
 import { Subject } from 'rxjs';
 import { filter, takeUntil } from 'rxjs/operators';
 
@@ -8,6 +8,7 @@ interface Weather {
   temperature: number;
 }
 
+import { MaterialModule } from '../../../../material.module';
 @Component({
     selector: 'first-page',
     templateUrl: './first-page.component.html',

@@ -8,9 +8,8 @@ describe('DoughnutChartComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ DoughnutChartComponent ]
-    })
-    .compileComponents();
+      imports: [DoughnutChartComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(DoughnutChartComponent);
     component = fixture.componentInstance;

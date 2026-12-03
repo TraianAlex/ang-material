@@ -8,9 +8,8 @@ describe('StopTrainingDialogComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ StopTrainingDialogComponent ]
-    })
-    .compileComponents();
+      imports: [StopTrainingDialogComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(StopTrainingDialogComponent);
     component = fixture.componentInstance;

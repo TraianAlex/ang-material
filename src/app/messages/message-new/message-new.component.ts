@@ -1,5 +1,13 @@
 import { Component, OnInit, inject } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { MatStepper, MatStep, MatStepLabel, MatStepperNext, MatStepperPrevious } from '@angular/material/stepper';
+import { MatFormField } from '@angular/material/form-field';
+import { MatInput } from '@angular/material/input';
+import { MatAutocompleteTrigger, MatAutocomplete } from '@angular/material/autocomplete';
+import { MatOption } from '@angular/material/select';
+import { MatIconButton } from '@angular/material/button';
+import { MatTooltip } from '@angular/material/tooltip';
+import { MatIcon } from '@angular/material/icon';
 
 type Department = {
   id: number;
@@ -7,10 +15,26 @@ type Department = {
 };
 
 @Component({
-    selector: 'app-message-new',
-    templateUrl: './message-new.component.html',
-    styleUrls: ['./message-new.component.scss'],
-    standalone: false
+  selector: 'app-message-new',
+  templateUrl: './message-new.component.html',
+  styleUrls: ['./message-new.component.scss'],
+  imports: [
+    MatStepper,
+    MatStep,
+    FormsModule,
+    ReactiveFormsModule,
+    MatStepLabel,
+    MatFormField,
+    MatInput,
+    MatAutocompleteTrigger,
+    MatAutocomplete,
+    MatOption,
+    MatIconButton,
+    MatStepperNext,
+    MatTooltip,
+    MatIcon,
+    MatStepperPrevious,
+  ],
 })
 export class MessageNewComponent implements OnInit {
   private formBuilder = inject(FormBuilder);

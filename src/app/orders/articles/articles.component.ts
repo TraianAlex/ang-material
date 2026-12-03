@@ -1,8 +1,17 @@
 import { FlatTreeControl } from '@angular/cdk/tree';
 import { Component } from '@angular/core';
-import { MatTreeFlatDataSource, MatTreeFlattener } from '@angular/material/tree';
+import {
+  MatTreeFlatDataSource,
+  MatTreeFlattener,
+  MatTree,
+  MatTreeNodeDef,
+  MatTreeNode,
+  MatTreeNodePadding,
+  MatTreeNodeToggle,
+} from '@angular/material/tree';
 
 import { ArticleNode, TREE_DATA } from '@app/data/content-data';
+import { MatIcon } from '@angular/material/icon';
 
 interface ArticleFlatNode {
   expandable: boolean;
@@ -11,10 +20,10 @@ interface ArticleFlatNode {
 }
 
 @Component({
-    selector: 'app-articles',
-    templateUrl: './articles.component.html',
-    styleUrls: ['./articles.component.scss'],
-    standalone: false
+  selector: 'app-articles',
+  templateUrl: './articles.component.html',
+  styleUrls: ['./articles.component.scss'],
+  imports: [MatTree, MatTreeNodeDef, MatTreeNode, MatTreeNodePadding, MatTreeNodeToggle, MatIcon],
 })
 export class ArticlesComponent {
   treeControl = new FlatTreeControl(this._getLevel, this._isExpandable);

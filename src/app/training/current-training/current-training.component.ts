@@ -4,12 +4,14 @@ import { MatDialog } from '@angular/material/dialog';
 import { TrainingService } from '@services/training.service';
 
 import { StopTrainingDialogComponent } from '../stop-training-dialog/stop-training-dialog.component';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import { MatButton } from '@angular/material/button';
 
 @Component({
-    selector: 'app-current-training',
-    templateUrl: './current-training.component.html',
-    styleUrls: ['./current-training.component.scss'],
-    standalone: false
+  selector: 'app-current-training',
+  templateUrl: './current-training.component.html',
+  styleUrls: ['./current-training.component.scss'],
+  imports: [MatProgressSpinner, MatButton],
 })
 export class CurrentTrainingComponent implements OnInit {
   private dialog = inject(MatDialog);

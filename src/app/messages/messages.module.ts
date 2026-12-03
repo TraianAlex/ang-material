@@ -17,7 +17,6 @@ import { MatStepperModule } from '@angular/material/stepper';
 import { MatTooltipModule } from '@angular/material/tooltip';
 
 @NgModule({
-  declarations: [MessagesComponent, MessageListComponent, MessageNewComponent],
   imports: [
     CommonModule,
     MessagesRoutingModule,
@@ -29,6 +28,9 @@ import { MatTooltipModule } from '@angular/material/tooltip';
     MatInputModule,
     MatStepperModule,
     MatTooltipModule,
+    MessagesComponent,
+    MessageListComponent,
+    MessageNewComponent,
   ],
 })
 export class MessagesModule {}

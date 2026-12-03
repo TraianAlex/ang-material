@@ -2,12 +2,13 @@ import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { Subject, map } from 'rxjs';
-import { MaterialModule } from '../../../material.module';
+
 
 interface Weather {
   day: string;
   temperature: number;
 }
+import { MaterialModule } from '../../../material.module';
 @Component({
     selector: 'app-rxjs-basic',
     imports: [MaterialModule, RouterLink, FormsModule],
