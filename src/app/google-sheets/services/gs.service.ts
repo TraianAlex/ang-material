@@ -1,4 +1,4 @@
-import { Injectable, inject } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Observable, throwError, map, catchError, tap } from 'rxjs';
 
@@ -8,9 +8,7 @@ interface GoogleSpreadsheetsResponse {
   values: string[][];
 }
 
-@Injectable({
-  providedIn: 'root',
-})
+@Service()
 export class GsService {
   private http = inject(HttpClient);
   defaultActiveValues: any[] = ['true', '1', 'yes'];

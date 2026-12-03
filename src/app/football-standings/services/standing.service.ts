@@ -1,4 +1,4 @@
-import { Injectable, inject } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable, Subject } from 'rxjs';
 
@@ -6,9 +6,7 @@ import { Team } from '../models/team.model';
 import { ApiRespone } from '../models/api.model';
 import { debug, LoggingLevel } from '@shared/debug';
 
-@Injectable({
-  providedIn: 'root',
-})
+@Service()
 export class StandingService {
   private http = inject(HttpClient);
 

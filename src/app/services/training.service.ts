@@ -1,4 +1,4 @@
-import { Injectable, inject } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { AngularFirestore } from '@angular/fire/compat/firestore';
 import { Subject, Subscription } from 'rxjs';
 import { map } from 'rxjs/operators';
@@ -6,9 +6,7 @@ import { map } from 'rxjs/operators';
 import { Exercise } from '../training/exercise.model';
 import { UiService } from './ui.service';
 
-@Injectable({
-  providedIn: 'root',
-})
+@Service()
 export class TrainingService {
   private firestore2 = inject(AngularFirestore);
   private uiService = inject(UiService);

@@ -1,4 +1,4 @@
-import { Injectable, inject } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { Router } from '@angular/router';
 import { Subject } from 'rxjs';
 import { AngularFireAuth } from '@angular/fire/compat/auth';
@@ -8,9 +8,7 @@ import { TrainingService } from './training.service';
 import { UiService } from './ui.service';
 // import { User } from '../auth/user.model';
 
-@Injectable({
-  providedIn: 'root',
-})
+@Service()
 export class AuthService {
   private router = inject(Router);
   private afAuth = inject(AngularFireAuth);
