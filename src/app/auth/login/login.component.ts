@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, inject } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Subscription } from 'rxjs';
 
@@ -12,11 +12,12 @@ import { UiService } from '@services/ui.service';
     standalone: false
 })
 export class LoginComponent implements OnInit, OnDestroy {
+  private authService = inject(AuthService);
+  private uiService = inject(UiService);
+
   loginForm!: FormGroup;
   isLoading = false;
   private loadingSubs!: Subscription;
-
-  constructor(private authService: AuthService, private uiService: UiService) {}
 
   ngOnInit(): void {
     this.loadingSubs = this.uiService.loadingStateChanged.subscribe((isLoading) => {

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { FormControl, FormGroupDirective, NgForm, Validators } from '@angular/forms';
 import { ErrorStateMatcher } from '@angular/material/core';
 import { MatDialog } from '@angular/material/dialog';
@@ -21,10 +21,11 @@ export class MyErrorStateMatcher implements ErrorStateMatcher {
     standalone: false
 })
 export class CustomerNewComponent implements OnInit {
+  dialog = inject(MatDialog);
+  snackBar = inject(MatSnackBar);
+
   emailFormControl!: FormControl;
   matcher = new MyErrorStateMatcher();
-
-  constructor(public dialog: MatDialog, public snackBar: MatSnackBar) {}
 
   ngOnInit() {
     this.emailFormControl = new FormControl('', [Validators.required, Validators.email]);

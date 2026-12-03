@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnInit, Output, OnDestroy } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, OnDestroy, inject } from '@angular/core';
 import { NgForm } from '@angular/forms';
 // import { Firestore, collectionData, collection } from '@angular/fire/firestore';
 import { Observable, Subscription } from 'rxjs';
@@ -14,6 +14,9 @@ import { Exercise } from '../exercise.model';
     standalone: false
 })
 export class NewTrainingComponent implements OnInit, OnDestroy {
+  private trainingService = inject(TrainingService);
+  private uiService = inject(UiService);
+
   // @Output() trainingStart = new EventEmitter<void>();
   // exercises: Exercise[] = [
   //   { value: 'crunches', viewValue: 'Crunches' },
@@ -26,11 +29,6 @@ export class NewTrainingComponent implements OnInit, OnDestroy {
   exerciseSubscription!: Subscription;
   isLoading = false;
   private loadingSubs!: Subscription;
-
-  constructor(
-    private trainingService: TrainingService, // private firestore: Firestore,
-    private uiService: UiService
-  ) {}
 
   ngOnInit(): void {
     this.loadingSubs = this.uiService.loadingStateChanged.subscribe((isLoading) => {

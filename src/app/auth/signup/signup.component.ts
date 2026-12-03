@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { Subscription } from 'rxjs';
 
@@ -12,11 +12,12 @@ import { UiService } from '@services/ui.service';
     standalone: false
 })
 export class SignupComponent implements OnInit, OnDestroy {
+  private authService = inject(AuthService);
+  private uiService = inject(UiService);
+
   maxDate!: Date;
   isLoading = false;
   private loadingSubs!: Subscription;
-
-  constructor(private authService: AuthService, private uiService: UiService) {}
 
   ngOnInit(): void {
     this.loadingSubs = this.uiService.loadingStateChanged.subscribe((isLoading) => {

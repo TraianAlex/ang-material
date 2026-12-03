@@ -1,4 +1,4 @@
-import { Component, OnInit, EventEmitter, Output } from '@angular/core';
+import { Component, OnInit, EventEmitter, Output, inject } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 
 import { TrainingService } from '@services/training.service';
@@ -12,11 +12,11 @@ import { StopTrainingDialogComponent } from '../stop-training-dialog/stop-traini
     standalone: false
 })
 export class CurrentTrainingComponent implements OnInit {
+  private dialog = inject(MatDialog);
+  private trainingService = inject(TrainingService);
+
   progress = 0;
   timer!: any;
-  // @Output() trainingExit = new EventEmitter();
-
-  constructor(private dialog: MatDialog, private trainingService: TrainingService) {}
 
   ngOnInit(): void {
     this.startOrResumeTimer();

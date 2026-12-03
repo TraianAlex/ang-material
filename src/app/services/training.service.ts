@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { AngularFirestore } from '@angular/fire/compat/firestore';
 import { Subject, Subscription } from 'rxjs';
 import { map } from 'rxjs/operators';
@@ -10,6 +10,9 @@ import { UiService } from './ui.service';
   providedIn: 'root',
 })
 export class TrainingService {
+  private firestore2 = inject(AngularFirestore);
+  private uiService = inject(UiService);
+
   exerciseChanged = new Subject<Exercise | null>();
   exercisesChanged = new Subject<Exercise[] | null>();
   finishedExercisesChanged = new Subject<Exercise[]>();
@@ -23,12 +26,6 @@ export class TrainingService {
   private runningExercise!: Exercise;
   // private finishedExercises: Exercise[] = [];
   private fbSubs: Subscription[] = [];
-
-  constructor(
-    // private firestore: Firestore,
-    private firestore2: AngularFirestore,
-    private uiService: UiService
-  ) {}
 
   fetchAvailableExercises() {
     // return this.availableExercises.slice();

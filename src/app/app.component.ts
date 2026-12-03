@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 
 import { AuthService } from './services/auth.service';
 
@@ -9,7 +9,7 @@ import { AuthService } from './services/auth.service';
     standalone: false
 })
 export class AppComponent implements OnInit {
-  constructor(private authService: AuthService) {}
+  private authService = inject(AuthService);
 
   ngOnInit(): void {
     this.authService.initAuthListener();

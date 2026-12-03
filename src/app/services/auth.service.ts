@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { Subject } from 'rxjs';
 import { AngularFireAuth } from '@angular/fire/compat/auth';
@@ -12,16 +12,14 @@ import { UiService } from './ui.service';
   providedIn: 'root',
 })
 export class AuthService {
+  private router = inject(Router);
+  private afAuth = inject(AngularFireAuth);
+  private trainingService = inject(TrainingService);
+  private uiService = inject(UiService);
+
   authChange = new Subject<boolean>();
   // private user!: User | null;
   private isAuthenticated = false;
-
-  constructor(
-    private router: Router,
-    private afAuth: AngularFireAuth,
-    private trainingService: TrainingService,
-    private uiService: UiService
-  ) {}
 
   initAuthListener() {
     this.afAuth.authState.subscribe((user) => {

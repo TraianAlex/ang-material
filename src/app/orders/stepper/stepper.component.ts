@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 
 @Component({
@@ -8,6 +8,8 @@ import { FormBuilder, Validators } from '@angular/forms';
     standalone: false
 })
 export class StepperComponent {
+  private _formBuilder = inject(FormBuilder);
+
   firstFormGroup = this._formBuilder.group({
     firstCtrl: ['', Validators.required],
   });
@@ -15,7 +17,4 @@ export class StepperComponent {
     secondCtrl: ['', Validators.required],
   });
   isLinear = false;
-
-  constructor(private _formBuilder: FormBuilder) {}
-
 }

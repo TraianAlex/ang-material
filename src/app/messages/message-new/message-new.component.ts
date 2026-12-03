@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 
 type Department = {
@@ -13,6 +13,8 @@ type Department = {
     standalone: false
 })
 export class MessageNewComponent implements OnInit {
+  private formBuilder = inject(FormBuilder);
+
   firstFormGroup!: FormGroup;
   secondFormGroup!: FormGroup;
   priorities: string[] = ['High', 'Medium', 'Low'];
@@ -30,8 +32,6 @@ export class MessageNewComponent implements OnInit {
       name: 'Promotions',
     },
   ];
-
-  constructor(private formBuilder: FormBuilder) {}
 
   ngOnInit(): void {
     this.firstFormGroup = this.formBuilder.group({

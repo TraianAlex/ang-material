@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable, Subject } from 'rxjs';
 
@@ -10,6 +10,8 @@ import { debug, LoggingLevel } from '@shared/debug';
   providedIn: 'root',
 })
 export class StandingService {
+  private http = inject(HttpClient);
+
   private _teams: Subject<Array<Team>> = new BehaviorSubject<Array<Team>>([]);
   private readonly API = 'https://api.football-data.org/v2/competitions/';
   private readonly leagues = {
@@ -29,8 +31,6 @@ export class StandingService {
   };
 
   public readonly teams: Observable<Array<Team>> = this._teams.asObservable();
-
-  constructor(private http: HttpClient) {}
 
   fetchStandings(league: keyof typeof this.leagues): void {
     this.http

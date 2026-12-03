@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { Team } from '../models/team.model';
@@ -11,6 +11,8 @@ import { StandingService } from '../services/standing.service';
     standalone: false
 })
 export class StandingsComponent {
+  private standingService = inject(StandingService);
+
   columnsToDisplay = [
     'position',
     'name',
@@ -25,8 +27,6 @@ export class StandingsComponent {
   ];
 
   teams$!: Observable<Team[]>;
-
-  constructor(private standingService: StandingService) {}
 
   ngOnInit() {
     this.standingService.fetchStandings('premierLeague');

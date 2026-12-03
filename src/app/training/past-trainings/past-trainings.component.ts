@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnInit, ViewChild, OnDestroy } from '@angular/core';
+import { AfterViewInit, Component, OnInit, ViewChild, OnDestroy, inject } from '@angular/core';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
@@ -14,14 +14,14 @@ import { Exercise } from '../exercise.model';
     standalone: false
 })
 export class PastTrainingsComponent implements OnInit, AfterViewInit, OnDestroy {
+  private trainingService = inject(TrainingService);
+
   displayedColumns = ['date', 'name', 'duration', 'calories', 'state'];
   dataSource = new MatTableDataSource<Exercise>();
   private exChangedSubscription!: Subscription;
 
   @ViewChild(MatSort) sort!: MatSort;
   @ViewChild(MatPaginator) paginator!: MatPaginator;
-
-  constructor(private trainingService: TrainingService) {}
 
   ngOnInit() {
     // this.dataSource.data = this.trainingService.getCompletedOrCancelledExercises();

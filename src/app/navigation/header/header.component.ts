@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnDestroy, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, OnDestroy, OnInit, Output, inject } from '@angular/core';
 import { Subscription } from 'rxjs';
 
 import { AuthService } from '@services/auth.service';
@@ -10,11 +10,11 @@ import { AuthService } from '@services/auth.service';
     standalone: false
 })
 export class HeaderComponent implements OnInit, OnDestroy {
+  private authService = inject(AuthService);
+
   @Output() sidenavToggle = new EventEmitter<void>();
   isAuth!: boolean;
   authSubscription!: Subscription;
-
-  constructor(private authService: AuthService) {}
 
   ngOnInit(): void {
     this.authSubscription = this.authService.authChange.subscribe((authStatus) => {
