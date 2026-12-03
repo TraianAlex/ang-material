@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnInit, ViewChild, OnDestroy, inject } from '@angular/core';
+import { AfterViewInit, Component, OnInit, OnDestroy, inject, viewChild } from '@angular/core';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatSort, MatSortHeader } from '@angular/material/sort';
 import {
@@ -55,8 +55,8 @@ export class PastTrainingsComponent implements OnInit, AfterViewInit, OnDestroy 
   dataSource = new MatTableDataSource<Exercise>();
   private exChangedSubscription!: Subscription;
 
-  @ViewChild(MatSort) sort!: MatSort;
-  @ViewChild(MatPaginator) paginator!: MatPaginator;
+  readonly sort = viewChild.required(MatSort);
+  readonly paginator = viewChild.required(MatPaginator);
 
   ngOnInit() {
     // this.dataSource.data = this.trainingService.getCompletedOrCancelledExercises();
@@ -67,8 +67,8 @@ export class PastTrainingsComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   ngAfterViewInit() {
-    this.dataSource.sort = this.sort;
-    this.dataSource.paginator = this.paginator;
+    this.dataSource.sort = this.sort();
+    this.dataSource.paginator = this.paginator();
   }
 
   doFilter(filterValue: string) {
