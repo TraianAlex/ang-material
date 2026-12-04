@@ -13,15 +13,12 @@
     "@angular/animations": "^22.3.2",
     "@angular/cdk": "^22.3.2",
     "@angular/common": "^22.3.2",
-    "@angular/compiler": "^22.3.2",
     "@angular/core": "^22.3.2",
     "@angular/fire": "^22.0.0-rc.1",
     "@angular/forms": "^22.3.2",
     "@angular/material": "^22.3.2",
     "@angular/platform-browser": "^22.3.2",
-    "@angular/platform-browser-dynamic": "^22.3.2",
     "@angular/router": "^22.3.2",
-    "chart.js": "^4.3.0",
     "rxjs": "~7.8.2",
     "tslib": "^2.3.0",
     "zone.js": "~0.15.0"
@@ -29,6 +26,7 @@
   "devDependencies": {
     "@angular-devkit/build-angular": "^22.3.0",
     "@angular/cli": "~22.3.0",
+    "@angular/compiler": "^22.3.2",
     "@angular/compiler-cli": "^22.3.2",
     "@types/jasmine": "~4.3.0",
     "istanbul-lib-instrument": "^6.0.3",
