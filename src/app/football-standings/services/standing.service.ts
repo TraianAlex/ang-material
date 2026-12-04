@@ -5,13 +5,16 @@ import { BehaviorSubject, Observable, Subject } from 'rxjs';
 import { Team } from '../models/team.model';
 import { ApiRespone } from '../models/api.model';
 import { debug, LoggingLevel } from '@shared/debug';
+import { environment } from '@env/environment';
 
 @Service()
 export class StandingService {
   private http = inject(HttpClient);
 
   private _teams: Subject<Array<Team>> = new BehaviorSubject<Array<Team>>([]);
-  private readonly API = 'https://api.football-data.org/v2/competitions/';
+  private readonly API = environment.production
+    ? 'https://api.football-data.org/v2/competitions/'
+    : '/football-api/v2/competitions/';
   private readonly leagues = {
     fifafWorldCup: 'WC',
     uefaChampionsLeague: 'CL',
