@@ -11,15 +11,15 @@
     </mat-menu>
     <span class="spacer"></span>
     <span class="content"
-      >@if (!isAuth) {
+      >@if (!isAuth()) {
       <a routerLink="/signup">Signup</a>
-      }@if (!isAuth) {
+      }@if (!isAuth()) {
       <a routerLink="/login">Login</a
         >
-        }@if (isAuth) {
+        }@if (isAuth()) {
         <a routerLink="/training">Training</a
           >
-          }@if (isAuth) {
+          }@if (isAuth()) {
           <a (click)="onLogout()" style="cursor: pointer">Logout</a>
           }</span
           >

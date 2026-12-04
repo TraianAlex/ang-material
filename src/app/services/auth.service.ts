@@ -1,6 +1,5 @@
-import { inject, Service } from '@angular/core';
+import { inject, Service, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { Subject } from 'rxjs';
 import { AngularFireAuth } from '@angular/fire/compat/auth';
 
 import { AuthData } from '../auth/auth-data.model';
@@ -14,19 +13,21 @@ export class AuthService {
   private trainingService = inject(TrainingService);
   private uiService = inject(UiService);
 
-  authChange = new Subject<boolean>();
-  private isAuthenticated = false;
+  #authenticated = signal<boolean>(false);
+  authenticated = this.#authenticated.asReadonly();
+
+  private setAuthenticated(isAuthenticated: boolean) {
+    this.#authenticated.set(isAuthenticated);
+  }
 
   initAuthListener() {
     this.afAuth.authState.subscribe((user) => {
       if (user) {
-        this.isAuthenticated = true;
-        this.authChange.next(true);
+        this.setAuthenticated(true);
         this.router.navigate(['/training']);
       } else {
         this.trainingService.cancelSubscriptions();
-        this.isAuthenticated = false;
-        this.authChange.next(false);
+        this.setAuthenticated(false);
         this.router.navigate(['/login']);
       }
     });
@@ -37,7 +38,6 @@ export class AuthService {
     this.afAuth
       .createUserWithEmailAndPassword(authData.email, authData.password)
       .then((result) => {
-        // this.authSuccessfully();
         this.uiService.setLoadingState(false);
       })
       .catch((error) => {
@@ -61,9 +61,5 @@ export class AuthService {
 
   logout() {
     this.afAuth.signOut();
-  }
-
-  isAuth() {
-    return this.isAuthenticated;
   }
 }

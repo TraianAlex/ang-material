@@ -1,5 +1,4 @@
-import { Component, OnDestroy, OnInit, inject, output } from '@angular/core';
-import { Subscription } from 'rxjs';
+import { Component, inject, output } from '@angular/core';
 
 import { AuthService } from '@services/auth.service';
 import { MatButton } from '@angular/material/button';
@@ -13,18 +12,12 @@ import { MatIcon } from '@angular/material/icon';
   styleUrls: ['./sidenav-list.component.scss'],
   imports: [MatButton, RouterLink, MatNavList, MatListItem, MatListItemTitle, MatIcon, MatListItemIcon],
 })
-export class SidenavListComponent implements OnInit, OnDestroy {
+export class SidenavListComponent {
   private authService = inject(AuthService);
 
   readonly closeSidenav = output<void>();
-  isAuth!: boolean;
-  authSubscription!: Subscription;
 
-  ngOnInit(): void {
-    this.authSubscription = this.authService.authChange.subscribe((authStatus) => {
-      this.isAuth = authStatus;
-    });
-  }
+  isAuth = this.authService.authenticated;
 
   onClose() {
     this.closeSidenav.emit();
@@ -33,9 +26,5 @@ export class SidenavListComponent implements OnInit, OnDestroy {
   onLogout() {
     this.onClose();
     this.authService.logout();
-  }
-
-  ngOnDestroy(): void {
-    this.authSubscription.unsubscribe();
   }
 }

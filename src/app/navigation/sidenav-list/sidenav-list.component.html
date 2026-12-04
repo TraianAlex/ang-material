@@ -9,22 +9,22 @@
 <button mat-button routerLink="/google-sheets">Google sheets</button>
 <button mat-button routerLink="/google-sheets/content">- - Content</button>
 <mat-nav-list>
-  @if (!isAuth) {
+  @if (!isAuth()) {
     <a mat-list-item routerLink="/signup" (click)="onClose()">
       <span matListItemTitle class="nav-caption"><mat-icon matListItemIcon>face</mat-icon>Signup</span>
     </a>
   }
-  @if (!isAuth) {
+  @if (!isAuth()) {
     <a mat-list-item routerLink="/login">
       <span matListItemTitle class="nav-caption"><mat-icon matListItemIcon>input</mat-icon>Login</span>
     </a>
   }
-  @if (isAuth) {
+  @if (isAuth()) {
     <a mat-list-item routerLink="/training">
       <span matListItemTitle class="nav-caption"><mat-icon matListItemIcon>fitness_center</mat-icon>Training</span>
     </a>
   }
-  @if (isAuth) {
+  @if (isAuth()) {
     <mat-list-item>
       <button mat-button (click)="onLogout()"><mat-icon>eject</mat-icon>Logout</button>
     </mat-list-item>
