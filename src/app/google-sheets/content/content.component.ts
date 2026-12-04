@@ -6,11 +6,11 @@ import { Character, GsService, characterAttributesMapping } from '@app/google-sh
 import { environment } from '@env/environment';
 
 @Component({
-    imports: [CommonModule],
-    providers: [GsService],
-    selector: 'app-content',
-    templateUrl: './content.component.html',
-    styleUrls: ['./content.component.scss']
+  imports: [CommonModule],
+  providers: [GsService],
+  selector: 'app-content',
+  templateUrl: './content.component.html',
+  styleUrls: ['./content.component.scss'],
 })
 export class ContentComponent implements OnInit {
   private sheetService = inject(GsService);
@@ -42,18 +42,31 @@ export class ContentComponent implements OnInit {
       this.spreadsheetId,
       this.sheetName2,
       characterAttributesMapping,
-      'Active'
+      'Active',
     );
 
     this.activeCharacters2$ = this.sheetService.getActive<Character>(
       this.spreadsheetId2,
       this.sheetName2,
       characterAttributesMapping,
-      'Active'
+      'Active',
     );
   }
 
   writeTestData(): void {
-    this.sheetService.updateData();
+    // this.sheetService.updateData();
+    this.sheetService
+      .writeData(this.spreadsheetId, 'test1!A2:B3', [
+        ['Hello', 'World'],
+        ['Hello2', 'World2'],
+      ])
+      .subscribe({
+        next: (data: any) => {
+          console.log(data);
+        },
+        error: (error: any) => {
+          console.error(error);
+        },
+      });
   }
 }

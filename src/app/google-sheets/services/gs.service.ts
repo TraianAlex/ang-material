@@ -344,10 +344,10 @@ export class GsService {
       );
   }
 
-  // writeData(spreadsheetId: string, range: string, data: any[][]): Observable<any> {
-  //   const url = `${this.baseUrl}/${spreadsheetId}/values/${range}?valueInputOption=USER_ENTERED`;
-  //   return this.http.put(url, { values: data });
-  // }
+  writeData(spreadsheetId: string, range: string, data: any[][]): Observable<any> {
+    const url = `${environment.gsEndPoint}/${spreadsheetId}/values/${range}?valueInputOption=USER_ENTERED`;
+    return this.http.put(url, { values: data });
+  }
 }
 
 // The attributesMapping maps the Google spreadsheet columns to to your outcome object.
