@@ -1,7 +1,6 @@
 import { Component, inject, signal, Signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 // import { Firestore, collectionData, collection } from '@angular/fire/firestore';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { TrainingService } from '../../services/training.service';
 import { UiService } from '../../services/ui.service';
@@ -42,14 +41,13 @@ export class NewTrainingComponent {
   //   { value: 'side-lunges', viewValue: 'Side Lunges' },
   //   { value: 'burpees', viewValue: 'Burpees' },
   // ];
+  isLoading = this.uiService.loadingStateChanged;
+
   selectedExerciseId = signal('');
-  isLoading = signal(false);
   readonly exercises: Signal<Exercise[]> = this.trainingService.availableExercises;
 
   constructor() {
-    this.uiService.loadingStateChanged.pipe(takeUntilDestroyed()).subscribe((isLoading) => {
-      this.isLoading.set(isLoading as boolean);
-    });
+    this.uiService.setLoadingState(false);
     // const data = collection(this.firestore, 'availableExercices');
     // this.exercises$ = collectionData(data);
     // this.exercises$ = this.firestore.collection<Exercise>('availableExercices').valueChanges();

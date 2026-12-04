@@ -1,12 +1,16 @@
-import { inject, Service } from '@angular/core';
+import { inject, Service, signal } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { Subject } from 'rxjs';
 
 @Service()
 export class UiService {
   private snackbar = inject(MatSnackBar);
 
-  loadingStateChanged = new Subject<boolean>();
+  #loadingStateChanged = signal<boolean>(false);
+  loadingStateChanged = this.#loadingStateChanged.asReadonly();
+
+  setLoadingState(isLoading: boolean) {
+    this.#loadingStateChanged.set(isLoading);
+  }
 
   showSnackbar(message: string, action: string | undefined, duration: number) {
     this.snackbar.open(message, action, {

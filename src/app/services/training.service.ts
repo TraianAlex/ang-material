@@ -37,7 +37,7 @@ export class TrainingService {
   private fbSubs: Subscription[] = [];
 
   fetchAvailableExercises() {
-    this.uiService.loadingStateChanged.next(true);
+    this.uiService.setLoadingState(true);
     this.fbSubs.push(
       this.collection<Exercise>('availableExercices')
         .snapshotChanges()
@@ -55,12 +55,12 @@ export class TrainingService {
         )
         .subscribe({
           next: (exercises: Exercise[]) => {
-            this.uiService.loadingStateChanged.next(false);
+            this.uiService.setLoadingState(false);
             this.#availableExercises.set(exercises);
             this.#exercisesChanged.set([...this.#availableExercises()]);
           },
           error: () => {
-            this.uiService.loadingStateChanged.next(false);
+            this.uiService.setLoadingState(false);
             this.uiService.showSnackbar('Fetching Exercises failed, please try again later', undefined, 3000);
             this.#exercisesChanged.set(null);
           },

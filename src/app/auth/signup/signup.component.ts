@@ -1,9 +1,8 @@
-import { Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { NgForm, FormsModule } from '@angular/forms';
-import { Subscription } from 'rxjs';
 
-import { AuthService } from '@services/auth.service';
-import { UiService } from '@services/ui.service';
+import { AuthService } from '../../services/auth.service';
+import { UiService } from '../../services/ui.service';
 import { MatGridList, MatGridTile } from '@angular/material/grid-list';
 import { MatFormField, MatError, MatHint, MatSuffix } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
@@ -33,18 +32,15 @@ import { MatProgressSpinner } from '@angular/material/progress-spinner';
     MatProgressSpinner,
   ],
 })
-export class SignupComponent implements OnInit, OnDestroy {
+export class SignupComponent {
   private authService = inject(AuthService);
   private uiService = inject(UiService);
 
+  isLoading = this.uiService.loadingStateChanged;
   maxDate!: Date;
-  isLoading = false;
-  private loadingSubs!: Subscription;
 
-  ngOnInit(): void {
-    this.loadingSubs = this.uiService.loadingStateChanged.subscribe((isLoading) => {
-      this.isLoading = isLoading;
-    });
+  constructor() {
+    this.uiService.setLoadingState(false);
     this.maxDate = new Date();
     this.maxDate.setFullYear(this.maxDate.getFullYear() - 18);
   }
@@ -54,9 +50,5 @@ export class SignupComponent implements OnInit, OnDestroy {
       email: form.value.email,
       password: form.value.password,
     });
-  }
-
-  ngOnDestroy(): void {
-    this.loadingSubs?.unsubscribe();
   }
 }

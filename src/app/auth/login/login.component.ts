@@ -1,6 +1,5 @@
-import { Component, OnInit, OnDestroy, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormControl, FormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { Subscription } from 'rxjs';
 
 import { AuthService } from '../../services/auth.service';
 import { UiService } from '../../services/ui.service';
@@ -27,18 +26,15 @@ import { MatProgressSpinner } from '@angular/material/progress-spinner';
     MatProgressSpinner,
   ],
 })
-export class LoginComponent implements OnInit, OnDestroy {
+export class LoginComponent {
   private authService = inject(AuthService);
   private uiService = inject(UiService);
 
+  isLoading = this.uiService.loadingStateChanged;
   loginForm!: FormGroup;
-  isLoading = false;
-  private loadingSubs!: Subscription;
 
-  ngOnInit(): void {
-    this.loadingSubs = this.uiService.loadingStateChanged.subscribe((isLoading: boolean) => {
-      this.isLoading = isLoading;
-    });
+  constructor() {
+    this.uiService.setLoadingState(false);
     this.loginForm = new FormGroup({
       email: new FormControl('', { validators: [Validators.required, Validators.email] }),
       password: new FormControl('', { validators: [Validators.required] }),
@@ -50,9 +46,5 @@ export class LoginComponent implements OnInit, OnDestroy {
       email: this.loginForm.value.email,
       password: this.loginForm.value.password,
     });
-  }
-
-  ngOnDestroy(): void {
-    this.loadingSubs?.unsubscribe();
   }
 }

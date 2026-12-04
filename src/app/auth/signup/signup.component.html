@@ -58,12 +58,12 @@
           >
         </mat-grid-tile>
         <mat-grid-tile style="margin-top: -40px">
-          @if (!isLoading) {
+          @if (!isLoading()) {
             <button type="submit" mat-raised-button color="primary" [disabled]="f.invalid">
               Submit
             </button>
           }
-          @if (isLoading) {
+          @if (isLoading()) {
             <mat-spinner />
           }
         </mat-grid-tile>
